@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-// coment
+
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
