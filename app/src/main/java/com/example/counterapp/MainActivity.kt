@@ -5,6 +5,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -115,12 +122,26 @@ fun CounterScreen() {
                 }
             }
 
-            Text(
-                text = count.toString(),
-                fontSize = 96.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
+            AnimatedContent(
+                targetState = count,
+                contentAlignment = Alignment.Center,
+                transitionSpec = {
+                    val direction = if (targetState > initialState) 1 else -1
+                    (slideInVertically { it / 2 * direction } + fadeIn())
+                        .togetherWith(slideOutVertically { -it / 2 * direction } + fadeOut())
+                        .using(SizeTransform(clip = false))
+                },
+                label = "counter_animation"
+            ) { targetCount ->
+                Text(
+                    text = targetCount.toString(),
+                    fontSize = 96.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                    softWrap = false
+                )
+            }
 
             Row(
                 horizontalArrangement = Arrangement.spacedBy(20.dp),
